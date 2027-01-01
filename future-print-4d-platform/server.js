@@ -20,6 +20,16 @@ if (fs.existsSync(envPath)) {
 const PORT = Number(process.env.PORT || 3400);
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
+// GEMINI_API_KEY, when set, takes precedence over AI_PROVIDER / AI_API_KEY.
+function aiSettings() {
+  const geminiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (geminiKey) return { provider: 'gemini', apiKey: geminiKey };
+  return {
+    provider: (process.env.AI_PROVIDER || 'openai').toLowerCase(),
+    apiKey: (process.env.AI_API_KEY || '').trim(),
+  };
+}
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -104,12 +114,13 @@ function getProviderDefaults(provider) {
   }
 }
 
-async function callExternalAI(messages, overrideConfig = {}) {
-  const provider = (overrideConfig.provider || process.env.AI_PROVIDER || 'openai').toLowerCase();
-  const apiKey = (overrideConfig.apiKey || process.env.AI_API_KEY || '').trim();
+// Provider settings come from the server environment only, so a visitor can never
+// redirect the server's API key to another address.
+async function callExternalAI(messages) {
+  const { provider, apiKey } = aiSettings();
   const defaults = getProviderDefaults(provider);
-  const model = (overrideConfig.model || process.env.AI_MODEL || defaults.model).trim();
-  const apiUrl = (overrideConfig.apiUrl || process.env.AI_API_URL || defaults.url).trim();
+  const model = (process.env.AI_MODEL || defaults.model).trim();
+  const apiUrl = (process.env.AI_API_URL || defaults.url).trim();
 
   if (provider !== 'local' && !apiKey) {
     return null; // Fall back to smart built-in engine
@@ -172,8 +183,8 @@ function builtInReply(userText, lang = 'ar') {
 
   if (/(محمد مصطفى|تواصل|فرع|شرق|خليج|نيويورك|contact|mostafa|ny|new york|gulf|middle east|about|عن)/i.test(q)) {
     return isEn
-      ? `**Future Print for Solution** was founded in **2015** in **New York, USA**.\n• **Middle East Regional Director:** Mohamed Mostafa\n• **Core Markets:** Middle East, GCC/Gulf, USA & Worldwide\n• **Portfolio:** 12+ integrated tech solutions across AI, 3D/4D web, native Android, market intelligence, and White-Label commerce.\n\nYou can also plug in your live API key from the **API Settings (⚙️)** button above for full custom AI conversations.`
-      : `شركة **Future Print for Solution** تأسست عام **2015** ومقرها الرئيسي في **نيويورك، الولايات المتحدة الأمريكية**.\n• **المسؤول الإقليمي عن فرع الشرق الأوسط:** محمد مصطفى\n• **نطاق الخدمة:** الشرق الأوسط، دول الخليج، أمريكا، والعالم.\n• **الأعمال:** أكثر من 12 حلاً تقنياً متكاملاً في الذكاء الاصطناعي، الويب التفاعلي، تطبيقات أندرويد، وأنظمة الشركات والمحلات.\n\nلو عندك مفتاح API (OpenAI / Gemini / Groq / Local)، تقدر تضيفه من زر **إعدادات الـ API (⚙️)** فوق لربط الشات بوت مباشرة.`;
+      ? `**Future Print for Solution** was founded in **2015** in **New York, USA**.\n• **Middle East Regional Director:** Mohamed Mostafa\n• **Core Markets:** Middle East, GCC/Gulf, USA & Worldwide\n• **Portfolio:** 12+ integrated tech solutions across AI, 3D/4D web, native Android, market intelligence, and White-Label commerce.`
+      : `شركة **Future Print for Solution** تأسست عام **2015** ومقرها الرئيسي في **نيويورك، الولايات المتحدة الأمريكية**.\n• **المسؤول الإقليمي عن فرع الشرق الأوسط:** محمد مصطفى\n• **نطاق الخدمة:** الشرق الأوسط، دول الخليج، أمريكا، والعالم.\n• **الأعمال:** أكثر من 12 حلاً تقنياً متكاملاً في الذكاء الاصطناعي، الويب التفاعلي، تطبيقات أندرويد، وأنظمة الشركات والمحلات.`;
   }
 
   if (/(سعر|اسعار|أسعار|باقة|تكلفة|price|pricing|cost|demo)/i.test(q)) {
@@ -227,8 +238,8 @@ const server = http.createServer(async (req, res) => {
 
   // API: Status
   if (pathname === '/api/status' && req.method === 'GET') {
-    const provider = (process.env.AI_PROVIDER || 'openai').toLowerCase();
-    const liveConfigured = provider === 'local' || Boolean((process.env.AI_API_KEY || '').trim());
+    const { provider, apiKey } = aiSettings();
+    const liveConfigured = provider === 'local' || Boolean(apiKey);
     return sendJson(res, 200, {
       ok: true,
       company: 'Future Print for Solution',
@@ -246,7 +257,6 @@ const server = http.createServer(async (req, res) => {
       const body = raw ? JSON.parse(raw) : {};
       const messages = Array.isArray(body.messages) ? body.messages.slice(-12) : [];
       const lang = body.lang === 'en' ? 'en' : 'ar';
-      const overrideConfig = body.config && typeof body.config === 'object' ? body.config : {};
 
       const lastUser = [...messages].reverse().find((m) => m.role === 'user');
       if (!lastUser || !String(lastUser.content || '').trim()) {
@@ -256,8 +266,8 @@ const server = http.createServer(async (req, res) => {
       let reply = null;
       let mode = 'smart-builtin';
       try {
-        reply = await callExternalAI(messages, overrideConfig);
-        if (reply) mode = `live-api:${overrideConfig.provider || process.env.AI_PROVIDER || 'openai'}`;
+        reply = await callExternalAI(messages);
+        if (reply) mode = `live-api:${aiSettings().provider}`;
       } catch (apiErr) {
         console.warn('[API Fallback]', apiErr.message);
         mode = 'fallback-after-api-error';
