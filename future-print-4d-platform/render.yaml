@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: future-print-for-solution
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        value: gemini-3-flash-preview
+      - key: AI_API_KEY
+        sync: false

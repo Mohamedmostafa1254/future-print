@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070b" />
+  <title>Future Print for Solution — Enterprise Software &amp; Digital Solutions</title>
+  <meta name="description" content="Future Print for Solution (New York, Est. 2015) — Software engineering, enterprise platforms, mobile apps, and turnkey retail solutions serving the Middle East, GCC, USA, and worldwide." />
+  <meta property="og:title" content="Future Print for Solution" />
+  <meta property="og:description" content="Enterprise Software, Mobile Applications &amp; White-Label Digital Solutions — New York HQ (Est. 2015)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/logo.jpg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/logo.jpg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Full-Bleed Atmospheric Photography -->
+  <div class="scene-bg">
+    <img id="bg-core" class="scene-photo active" src="/assets/editorial_ny_office.jpg" alt="New York Engineering Office" />
+    <img id="bg-enterprise" class="scene-photo" src="/assets/editorial_analytics.jpg" alt="Enterprise Analytics Desk" />
+    <img id="bg-retail" class="scene-photo" src="/assets/editorial_cafe_qr.jpg" alt="Smart Cafe QR Table" />
+    <img id="bg-global" class="scene-photo" src="/assets/me_hub.jpg" alt="Global Bridge New York to Middle East" />
+    <img id="bg-ai" class="scene-photo" src="/assets/editorial_ny_office.jpg" alt="Executive Assistant" />
+    <div class="scene-tint"></div>
+  </div>
+
+  <canvas id="canvas4d"></canvas>
+  <div class="cursor-aura" id="cursorAura"></div>
+
+  <!-- Clean Borderless Top Header -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <img src="/logo.jpg" alt="FP" />
+      <div>
+        <strong>FUTURE PRINT</strong>
+        <small data-i18n="hudSub">FOR SOLUTION • EST. 2015</small>
+      </div>
+    </div>
+
+    <div class="telemetry-bar">
+      <span><b>NY</b> <span id="clockNY">--:--</span></span>
+      <span><b>CAI</b> <span id="clockME">--:--</span></span>
+      <span><b>DXB</b> <span id="clockDXB">--:--</span></span>
+    </div>
+
+    <div class="top-right">
+      <a class="btn btn-wa top-wa" href="https://wa.me/201122443865" target="_blank" rel="noopener" data-i18n="topWa">واتساب</a>
+      <div class="lang-switch">
+        <button class="lang-opt active" data-lang="ar">العربية</button>
+        <button class="lang-opt" data-lang="en">EN</button>
+      </div>
+      <button class="sfx-btn" id="sfxToggle" title="Toggle Sound">🔊</button>
+    </div>
+  </header>
+
+  <main class="os-viewport">
+    <!-- 01: EDITORIAL HERO -->
+    <section class="dimension active" id="dim-core">
+      <div class="core-wrap">
+        <div>
+          <div class="eyebrow" data-i18n="coreKicker">نيويورك 2015 • الشرق الأوسط والخليج • عالمياً</div>
+          <h1 data-i18n="coreTitle">نبني برمجيات وحلول أعمال عالمية تدوم.</h1>
+          <p data-i18n="coreDesc">
+            منصة <strong>Future Print for Solution</strong> التفاعلية تعرض أنظمتنا الحقيقية المنفّذة للشركات والمؤسسات، وللمحلات والمطاعم — مع مساعد ذكي مباشر يجيب عن كل تفاصيل مشاريعنا.
+          </p>
+          <div class="core-actions">
+            <button class="btn btn-primary" onclick="switchDim('enterprise')" data-i18n="ctaEnt">استعراض الأنظمة (7)</button>
+            <button class="btn btn-ghost" onclick="switchDim('retail')" data-i18n="ctaRet">حلول المحلات والمطاعم (5)</button>
+            <a class="btn btn-wa" href="https://wa.me/201122443865?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D9%81%D8%B1%D8%B9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%20%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7%20%D9%84%D8%B4%D8%B1%D9%83%D8%A9%20Future%20Print%20for%20Solution" target="_blank" rel="noopener" data-i18n="ctaWa">واتساب فرع الشرق الأوسط</a>
+          </div>
+          <div class="core-metrics">
+            <div class="m-pill"><strong>2015</strong><span data-i18n="m1">التأسيس — نيويورك</span></div>
+            <div class="m-pill"><strong>12+</strong><span data-i18n="m2">نظام ومشروع</span></div>
+            <div class="m-pill"><strong>21</strong><span data-i18n="m3">متجر مرتبط</span></div>
+            <div class="m-pill"><strong>24/7</strong><span data-i18n="m4">مساعد متصل</span></div>
+          </div>
+        </div>
+
+        <div class="brand-stage">
+          <div class="brand-monolith" id="fpCard">
+            <img src="/logo.jpg" alt="Future Print for Solution" />
+          </div>
+          <div class="brand-caption">Future Print for Solution • New York</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02: ENTERPRISE CASE STUDIES -->
+    <section class="dimension" id="dim-enterprise">
+      <div class="deck">
+        <div class="deck-list">
+          <div class="deck-list-head" data-i18n="entListHead">أنظمة الشركات والمؤسسات</div>
+          <div id="entList"></div>
+        </div>
+        <div class="deck-inspector" id="entInspector"></div>
+      </div>
+    </section>
+
+    <!-- 03: RETAIL & HOSPITALITY -->
+    <section class="dimension" id="dim-retail">
+      <div class="deck">
+        <div class="deck-list">
+          <div class="deck-list-head" data-i18n="retListHead">حلول المحلات والمطاعم</div>
+          <div id="retList"></div>
+        </div>
+        <div class="deck-inspector" id="retInspector"></div>
+      </div>
+    </section>
+
+    <!-- 04: GLOBAL PRESENCE -->
+    <section class="dimension" id="dim-global">
+      <div class="global-deck">
+        <div class="eyebrow" style="margin-bottom:10px;" data-i18n="glKicker">التواجد العالمي</div>
+        <h2 style="font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:900;margin-bottom:10px;letter-spacing:-0.015em;" data-i18n="glTitle">من نيويورك إلى الشرق الأوسط والخليج</h2>
+        <div class="director-line" data-i18n="glDirector">المسؤول الإقليمي عن فرع الشرق الأوسط: محمد مصطفى</div>
+        <div class="global-nodes">
+          <div class="node-card">
+            <div class="n-tag">HEADQUARTERS</div>
+            <h3 data-i18n="n1Title">نيويورك، أمريكا</h3>
+            <p data-i18n="n1Desc">المقر الرئيسي منذ 2015 لبناء معايير الهندسة البرمجية وتطوير الأنظمة المؤسسية.</p>
+          </div>
+          <div class="node-card">
+            <div class="n-tag">MIDDLE EAST HUB</div>
+            <h3 data-i18n="n2Title">الشرق الأوسط ومصر</h3>
+            <p data-i18n="n2Desc">بقيادة محمد مصطفى — حلول عملية تدعم العربية بالكامل والتشغيل المحلي أوفلاين.</p>
+          </div>
+          <div class="node-card">
+            <div class="n-tag">GCC &amp; WORLDWIDE</div>
+            <h3 data-i18n="n3Title">دول الخليج والعالم</h3>
+            <p data-i18n="n3Desc">تعاقدات B2B وأنظمة White-Label جاهزة للتخصيص والتشغيل السريع.</p>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:28px;">
+          <a class="btn btn-wa" href="https://wa.me/201122443865?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%A7%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%20%D8%A7%D9%84%D8%A5%D9%82%D9%84%D9%8A%D9%85%D9%8A%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%E2%80%94%20Future%20Print%20for%20Solution" target="_blank" rel="noopener" data-i18n="glWa">تواصل عبر واتساب (+20 112 244 3865)</a>
+          <button class="btn btn-primary" onclick="switchDim('ai')" data-i18n="glCta">تحدث مع المساعد الآن</button>
+        </div>
+
+        <div class="ventures-wrap">
+          <div class="ventures-head">
+            <span class="eyebrow" style="margin-bottom:6px;display:block;" data-i18n="venKicker">الأصول والابتكار الداخلي</span>
+            <h3 data-i18n="venTitle">محفظة المنتجات ومنظومة التقنيات</h3>
+          </div>
+          <div class="ventures-grid">
+            <div class="v-card"><strong>PRIXO</strong><span data-i18n="v1">محرك رصد 21 متجراً — Android Native</span></div>
+            <div class="v-card"><strong>WENES</strong><span data-i18n="v2">مساعد ذكي متعدد المنصات</span></div>
+            <div class="v-card"><strong>Wanas Connect</strong><span data-i18n="v3">منصة تواصل 3D وAndroid</span></div>
+            <div class="v-card"><strong>Hardware Radar</strong><span data-i18n="v4">لوحة ذكاء سوقي وأسعار</span></div>
+            <div class="v-card"><strong>Local AI Hub</strong><span data-i18n="v5">منصة محتوى محلية أوفلاين</span></div>
+            <div class="v-card"><strong>White-Label Menu</strong><span data-i18n="v6">نظام ضيافة SaaS للمطاعم</span></div>
+          </div>
+          <div class="eco-strip">
+            <span class="eco-label" data-i18n="ecoLabel">تقنيات متكاملة نعتمد عليها:</span>
+            <div class="chips" style="justify-content:center;margin:0;">
+              <span class="chip">Google Gemini API</span>
+              <span class="chip">OpenAI API</span>
+              <span class="chip">Next.js 15</span>
+              <span class="chip">React 19</span>
+              <span class="chip">Kotlin</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">llama.cpp</span>
+              <span class="chip">WebSockets</span>
+              <span class="chip">Google Sheets</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: EXECUTIVE ASSISTANT -->
+    <section class="dimension" id="dim-ai">
+      <div class="ai-stage">
+        <div class="ai-stage-head">
+          <div>
+            <strong data-i18n="aiTitle">مساعد Future Print</strong>
+            <span class="ai-status" id="aiStatus">● جاري الاتصال...</span>
+          </div>
+          <span class="chip" style="margin:0;">Company Guide</span>
+        </div>
+        <div class="ai-msgs" id="aiMsgs"></div>
+        <div class="ai-quick" id="aiQuick"></div>
+        <form class="ai-form" id="aiForm">
+          <input type="text" id="aiInput" placeholder="اسأل عن أي مشروع أو خدمة تقدمها الشركة..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary" style="padding:10px 24px;" data-i18n="sendBtn">إرسال</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Borderless Bottom Dock -->
+  <nav class="bottom-dock" aria-label="Navigation Dock">
+    <button class="dock-btn active" data-dim="core" data-i18n="dockCore">الرئيسية</button>
+    <button class="dock-btn" data-dim="enterprise" data-i18n="dockEnt">الشركات</button>
+    <button class="dock-btn" data-dim="retail" data-i18n="dockRet">المحلات</button>
+    <button class="dock-btn" data-dim="global" data-i18n="dockGlobal">عالمياً</button>
+    <button class="dock-btn" data-dim="ai" data-i18n="dockAi">المساعد</button>
+  </nav>
+
+  <!-- Interactive Photo Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="Project Preview" />
+      <div class="lightbox-foot">
+        <div>
+          <strong id="lbTitle" style="display:block;font-size:1.1rem;"></strong>
+          <span id="lbSub" style="color:var(--muted);font-size:0.86rem;"></span>
+        </div>
+        <button class="btn btn-ghost" style="padding:8px 18px;" onclick="closeLightbox()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

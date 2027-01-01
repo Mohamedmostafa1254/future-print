@@ -1,0 +1,11 @@
+{
+  "name": "future-print-4d-platform",
+  "version": "1.0.0",
+  "description": "Future Print for Solution — 4D Interactive Web App, PWA & AI API Chatbot Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["future-print", "4d", "threejs", "chatbot", "api", "pwa"],
+  "license": "ISC"
+}
